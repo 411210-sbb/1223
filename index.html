@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拾霧 SHÍWÙ — 小批次咖啡焙所與慢讀空間</title>
+  <meta name="description" content="拾霧咖啡焙所位於台北青田街，專注小批次直火烘焙、單一莊園溯源豆款與紙本風土季刊，在霧氣散開之前，為日常留一杯安靜的慢焙。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle paper grain texture overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <!-- Scroll reading progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Editorial Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <nav class="nav-group nav-left" aria-label="主導覽">
+        <a href="#philosophy" class="nav-link">品牌哲學</a>
+        <a href="#offerings" class="nav-link">當季焙豆</a>
+        <a href="#brew-lab" class="nav-link">手沖比例</a>
+      </nav>
+
+      <a href="#top" class="brand-mark" aria-label="拾霧 SHÍWÙ 回到頁首">
+        <span class="brand-zh">拾霧</span>
+        <span class="brand-en">SHÍWÙ ROASTERY</span>
+      </a>
+
+      <div class="nav-group nav-right">
+        <a href="#journal" class="nav-link">風土誌</a>
+        <a href="#space" class="nav-link">青田閱讀室</a>
+        <button type="button" class="bag-trigger" id="bagTrigger" aria-controls="bagDrawer" aria-expanded="false">
+          選物清單 <span class="bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+
+      <div class="mobile-actions">
+        <button type="button" class="bag-trigger mobile-bag" id="mobileBagTrigger" aria-label="開啟選物清單">
+          清單 <span class="bag-count" id="mobileBagCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="行動版導覽">
+      <span class="eyebrow">ISSUE NO. 14 · 冬季號</span>
+      <a href="#philosophy" class="mobile-nav-link">01 · 品牌哲學</a>
+      <a href="#offerings" class="mobile-nav-link">02 · 當季焙豆與選物</a>
+      <a href="#brew-lab" class="mobile-nav-link">03 · 手沖比例與計時器</a>
+      <a href="#journal" class="mobile-nav-link">04 · 拾霧風土誌</a>
+      <a href="#space" class="mobile-nav-link">05 · 青田閱讀室</a>
+      <div class="mobile-drawer-footer">
+        <p>台北市大安區青田街 11 巷 6 號</p>
+        <p>週三至週日 11:00 — 19:00</p>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- Issue Metadata Strip -->
+    <div class="issue-strip">
+      <div class="container issue-strip-inner">
+        <span>ISSUE NO. 14 · 2026 冬季號</span>
+        <span class="strip-divider">·</span>
+        <span>台北 · 青田街小批次焙所</span>
+        <span class="strip-divider hide-mobile">·</span>
+        <span class="hide-mobile">每週三出爐 · 附當期風土折頁</span>
+      </div>
+    </div>
+
+    <!-- Hero Magazine Spread -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">SMALL-BATCH ROASTERY &amp; READING ROOM</p>
+          <h1 class="hero-title">
+            在霧氣散開之前，<br>
+            為早晨留一杯<span class="accent-italic">慢焙</span>。
+          </h1>
+          <p class="hero-lead">
+            我們以十二公斤老式直火烘豆機，緩慢記錄海拔、日照與水氣的變化。
+            每一包豆子都附上一份摺疊的紙本手記，陪你在城市的一隅，讀完一個安靜的晨間。
+          </p>
+          <div class="hero-actions">
+            <a href="#offerings" class="btn btn-primary">探索當季焙豆</a>
+            <button type="button" class="btn btn-ghost" data-open-essay="issue-14">閱讀第 14 期風土誌 →</button>
+          </div>
+
+          <div class="hero-footnote">
+            <div class="footnote-item">
+              <span class="footnote-label">本週烘焙批次</span>
+              <span class="footnote-value">2026.12.23 Wed.</span>
+            </div>
+            <div class="footnote-item">
+              <span class="footnote-label">閱讀室席次</span>
+              <span class="footnote-value">14 席 · 採安靜預約制</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero-media reveal reveal-delay">
+          <div class="hero-frame">
+            <img src="assets/hero-coffee.jpg" alt="陽光灑落的木質吧台上，手工陶製手沖壺正冒著微熱蒸氣，一旁放著亞麻餐巾與翻開的紙本書">
+          </div>
+          <figcaption class="hero-caption-card">
+            <span class="caption-eyebrow">FEATURED HARVEST</span>
+            <strong class="caption-title">阿里山鄒築園 · 日曬</strong>
+            <span class="caption-notes">佛手柑 / 蜜桃乾 / 烘焙烏龍尾韻</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Editorial Marquee Ribbon -->
+    <div class="editorial-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>小批次直火烘焙</span><span class="dot">✦</span>
+        <span>單一莊園風土溯源</span><span class="dot">✦</span>
+        <span>每週三限量出爐</span><span class="dot">✦</span>
+        <span>青田街安靜閱讀室</span><span class="dot">✦</span>
+        <span>紙本季刊隨豆附贈</span><span class="dot">✦</span>
+        <span>小批次直火烘焙</span><span class="dot">✦</span>
+        <span>單一莊園風土溯源</span><span class="dot">✦</span>
+        <span>每週三限量出爐</span><span class="dot">✦</span>
+        <span>青田街安靜閱讀室</span><span class="dot">✦</span>
+        <span>紙本季刊隨豆附贈</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- Section 01: Brand Philosophy -->
+    <section id="philosophy" class="section philosophy">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-num">01</span>
+          <span class="section-label">品牌哲學 — THE PHILOSOPHY</span>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-sticky reveal">
+            <h2 class="section-heading">
+              慢下來，不是逃離速度，<br>
+              而是重新辨認氣味的層次。
+            </h2>
+            <blockquote class="pull-quote">
+              「好咖啡像一本耐讀的散文，初入口溫潤明亮，放涼後才慢慢浮現作者真正的語氣。」
+              <cite>— 林硯青，拾霧創辦人與首席烘焙師</cite>
+            </blockquote>
+
+            <div class="stat-trio">
+              <div class="stat-item">
+                <span class="stat-num">12 kg</span>
+                <span class="stat-desc">每鍋直火限量烘焙</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">72 hr</span>
+                <span class="stat-desc">養豆建議靜置時間</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">4 季</span>
+                <span class="stat-desc">年度紙本風土企劃</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-body">
+            <div class="editorial-text reveal">
+              <p class="drop-cap">
+                拾霧始於二〇二一年秋末青田街的一間老屋後院。當時我們只有一張二手檜木桌、一把細口壺與三款來自高海拔產區的生豆。相比於追求宏大的規模，我們更著迷於紀錄同一支豆子在陰雨天與晴朗冬晨裡，細微而誠實的風味轉折。
+              </p>
+              <p>
+                我們與台灣阿里山、衣索比亞古吉以及瓜地馬拉薇薇特南果的小農長期合作，堅持當季採收、真空恆溫儲藏，並在每週三清晨啟動直火烘豆機。不追求過度張揚的焦苦，也不掩蓋產地原本的果酸與茶感，只為保留一杯能安穩陪伴閱讀的純淨質地。
+              </p>
+            </div>
+
+            <div class="staggered-photos">
+              <figure class="photo-card photo-tall reveal">
+                <img src="assets/pour-over-ritual.jpg" alt="咖啡師雙手緩慢傾倒霧面細口壺，熱水注入陶製濾杯中的靜謐畫面" loading="lazy">
+                <figcaption>圖一 · 每日晨間手沖校正與杯測紀錄</figcaption>
+              </figure>
+              <figure class="photo-card photo-offset reveal reveal-delay">
+                <img src="assets/roast-beans.jpg" alt="亞麻布與洞石上的小批次烘焙咖啡豆、牛皮紙袋與黃銅量匙" loading="lazy">
+                <figcaption>圖二 · 當季出爐的未漂白牛皮紙袋裝焙豆</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Seasonal Offerings -->
+    <section id="offerings" class="section offerings">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <div class="section-meta">
+              <span class="section-num">02</span>
+              <span class="section-label">當季焙豆與選物 — SEASONAL ARCHIVE</span>
+            </div>
+            <h2 class="section-heading">本季上架選品</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="篩選選品類別">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">全部選品</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="single">單品手沖</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="blend">季節配方</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="object">慢活器物</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Populated cleanly by script.js for filtering, modals, and bag integration -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive Pour-Over Brew Lab -->
+    <section id="brew-lab" class="section brew-lab">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-num">03</span>
+          <span class="section-label">手沖實驗室 — POUR-OVER RITUAL</span>
+        </div>
+
+        <div class="brew-layout">
+          <div class="brew-controls reveal">
+            <h2 class="section-heading">手沖比例與靜心計時器</h2>
+            <p class="section-desc">
+              選擇烘焙度、粉量與偏好的濃度，系統會即時換算最適水溫與四段注水節奏，並可搭配右側計時器一起完成一杯手沖。
+            </p>
+
+            <div class="control-block">
+              <label class="control-label">烘焙度選擇 <span class="label-en">ROAST PROFILE</span></label>
+              <div class="segmented-group" id="roastSelect">
+                <button type="button" class="seg-btn active" data-roast="light">
+                  <strong>淺焙</strong>
+                  <span>花果明亮 · 92°C</span>
+                </button>
+                <button type="button" class="seg-btn" data-roast="medium">
+                  <strong>中焙</strong>
+                  <span>堅果均衡 · 89°C</span>
+                </button>
+                <button type="button" class="seg-btn" data-roast="dark">
+                  <strong>中深焙</strong>
+                  <span>可可醇厚 · 86°C</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="doseSlider" class="control-label">咖啡粉量 <span class="label-en">DOSE</span></label>
+                <span class="control-value-pill"><strong id="doseDisplay">18</strong> g（約 <span id="cupsDisplay">1–2</span> 杯）</span>
+              </div>
+              <input type="range" id="doseSlider" min="12" max="45" step="1" value="18" class="editorial-slider">
+              <div class="quick-dose-row">
+                <button type="button" class="chip-btn" data-dose="15">一人 15g</button>
+                <button type="button" class="chip-btn active" data-dose="18">標準 18g</button>
+                <button type="button" class="chip-btn" data-dose="24">分享 24g</button>
+                <button type="button" class="chip-btn" data-dose="32">雙人壺 32g</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <label class="control-label">萃濾比例 <span class="label-en">BREW RATIO</span></label>
+              <div class="segmented-group" id="ratioSelect">
+                <button type="button" class="seg-btn" data-ratio="17">
+                  <strong>清雅 1:17</strong>
+                  <span>茶感輕盈</span>
+                </button>
+                <button type="button" class="seg-btn active" data-ratio="15">
+                  <strong>標準 1:15</strong>
+                  <span>平衡推薦</span>
+                </button>
+                <button type="button" class="seg-btn" data-ratio="13">
+                  <strong>濃郁 1:13</strong>
+                  <span>厚實甜感</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="recipe-summary-grid" aria-live="polite">
+              <div class="recipe-metric">
+                <span class="metric-label">總注水量</span>
+                <span class="metric-val" id="totalWaterVal">270 ml</span>
+              </div>
+              <div class="recipe-metric">
+                <span class="metric-label">建議水溫</span>
+                <span class="metric-val" id="waterTempVal">92°C</span>
+              </div>
+              <div class="recipe-metric">
+                <span class="metric-label">研磨刻度</span>
+                <span class="metric-val" id="grindVal">中細</span>
+              </div>
+              <div class="recipe-metric">
+                <span class="metric-label">建議總時間</span>
+                <span class="metric-val" id="totalTimeVal">2:40</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="brew-timer-card reveal reveal-delay">
+            <div class="timer-card-head">
+              <span class="eyebrow" id="timerBeanName">淺焙標準配方 · V60 錐形濾杯</span>
+              <span class="timer-status-badge" id="timerStatus">準備就緒</span>
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="ring-track" cx="110" cy="110" r="98"></circle>
+                <circle class="ring-progress" id="timerRingProgress" cx="110" cy="110" r="98"></circle>
+              </svg>
+              <div class="timer-center">
+                <span class="timer-clock" id="timerClock">00:00</span>
+                <span class="timer-current-step" id="timerCurrentStep">按下開始進行悶蒸</span>
+                <span class="timer-target-weight" id="timerTargetWeight">目標水量 36 ml</span>
+              </div>
+            </div>
+
+            <ol class="pour-steps" id="pourStepsList">
+              <!-- Generated dynamically by script.js -->
+            </ol>
+
+            <div class="timer-actions">
+              <button type="button" class="btn btn-primary timer-main-btn" id="timerToggleBtn">開始手沖計時</button>
+              <button type="button" class="btn btn-ghost" id="timerResetBtn">重設</button>
+            </div>
+            <p class="timer-note">提示：每一段注水結束時會響起柔和的提示音。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Editorial Journal -->
+    <section id="journal" class="section journal">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <div class="section-meta">
+              <span class="section-num">04</span>
+              <span class="section-label">拾霧風土誌 — THE JOURNAL</span>
+            </div>
+            <h2 class="section-heading">隨豆附贈的閱讀篇章</h2>
+          </div>
+          <p class="section-aside-note">每季精選三篇短文，談產地天候、器物手感與日常的安靜時刻。</p>
+        </div>
+
+        <div class="journal-list" id="journalList">
+          <!-- Populated cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Reading Space & Reservation -->
+    <section id="space" class="section space-section">
+      <div class="container">
+        <div class="section-meta reveal">
+          <span class="section-num">05</span>
+          <span class="section-label">青田閱讀室 — THE SPACE</span>
+        </div>
+
+        <div class="space-grid">
+          <div class="space-gallery reveal">
+            <figure class="space-main-img">
+              <img src="assets/reading-space.jpg" alt="溫暖檜木書架與紙燈籠點亮的安靜咖啡閱讀角落" loading="lazy">
+            </figure>
+            <div class="space-sub-row">
+              <figure class="space-sub-img">
+                <img src="assets/matcha-tea-pastry.jpg" alt="手作焙茶無花果塔與無柄陶杯拿鐵置於灑落窗光的木桌上" loading="lazy">
+              </figure>
+              <div class="space-info-card">
+                <span class="eyebrow">SEASONAL PAIRING</span>
+                <h3>冬日限定配餐</h3>
+                <p>焙茶無花果塔 × 當日單品手沖<br>每日下午限量 12 份供應。</p>
+                <span class="space-price">NT$ 340</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-details reveal reveal-delay">
+            <h2 class="section-heading">青田街 11 巷的安靜午後</h2>
+            <p class="section-desc">
+              閱讀室保留十四個不擁擠的木椅席位，架上陳列獨立刊物、攝影集與台灣風土散文。這裡不提供 Wi-Fi，邀請你暫時放下通知，讓翻書聲與蒸氣成為背景。
+            </p>
+
+            <dl class="visit-facts">
+              <div>
+                <dt>地址</dt>
+                <dd>台北市大安區青田街 11 巷 6 號 1 樓</dd>
+              </div>
+              <div>
+                <dt>營業時間</dt>
+                <dd>週三至週日 11:00 — 19:00（週一、二公休）</dd>
+              </div>
+              <div>
+                <dt>席次須知</dt>
+                <dd>單次入座 90 分鐘 · 謝絕 4 人以上團體與通話</dd>
+              </div>
+              <div>
+                <dt>聯絡信箱</dt>
+                <dd>hello@shiwu-roastery.example</dd>
+              </div>
+            </dl>
+
+            <form class="reservation-form" id="reservationForm" novalidate>
+              <h3 class="form-title">靜謐時段預約</h3>
+              <div class="form-row">
+                <div class="field">
+                  <label for="resName">姓名</label>
+                  <input type="text" id="resName" name="name" placeholder="陳小姐 / 先生" required>
+                </div>
+                <div class="field">
+                  <label for="resDate">日期</label>
+                  <input type="date" id="resDate" name="date" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="resTime">時段</label>
+                  <select id="resTime" name="time">
+                    <option value="11:00 — 12:30">11:00 — 12:30（晨光）</option>
+                    <option value="13:00 — 14:30">13:00 — 14:30（午讀）</option>
+                    <option value="15:00 — 16:30" selected>15:00 — 16:30（茶點）</option>
+                    <option value="17:00 — 18:30">17:00 — 18:30（黃昏）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="resGuests">人數</label>
+                  <select id="resGuests" name="guests">
+                    <option value="1">1 位（獨享窗邊席）</option>
+                    <option value="2" selected>2 位（對坐木桌）</option>
+                    <option value="3">3 位（書牆角落）</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">送出預約申請</button>
+              <p class="form-feedback" id="reservationFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Band -->
+    <section class="newsletter">
+      <div class="container newsletter-inner reveal">
+        <span class="eyebrow">MONTHLY LETTER · 冬日通信</span>
+        <h2 class="newsletter-heading">每月一封，寄出新豆訊息與未公開的短篇手記。</h2>
+        <p class="newsletter-sub">不頻繁打擾，僅在每月初烘焙表與季刊出爐時寄送。</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label for="newsletterEmail" class="sr-only">電子信箱</label>
+          <input type="email" id="newsletterEmail" placeholder="輸入你的電子信箱（例如：name@email.com）" required>
+          <button type="submit" class="btn btn-dark">訂閱通信</button>
+        </form>
+        <p class="newsletter-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-zh">拾霧</span>
+          <span class="brand-en">SHÍWÙ ROASTERY</span>
+          <p>小批次直火烘焙與安靜閱讀空間。<br>在霧氣散開之前，與風土溫柔相遇。</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>導覽索引</h4>
+          <a href="#philosophy">品牌哲學</a>
+          <a href="#offerings">當季焙豆與選物</a>
+          <a href="#brew-lab">手沖比例與計時器</a>
+          <a href="#journal">拾霧風土誌</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>來訪資訊</h4>
+          <p>台北大安區青田街 11 巷 6 號</p>
+          <p>週三至週日 11:00 — 19:00</p>
+          <p>(02) 2358-0412（僅供預約查詢）</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>社群與訂閱</h4>
+          <a href="#offerings">每週三烘焙行事曆</a>
+          <a href="#space">席次預約</a>
+          <button type="button" class="footer-top-btn" id="backToTop">回到頁首 ↑</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 拾霧咖啡焙所 SHÍWÙ Roastery. 本站為純前端示範網站，訂單與預約僅作互動展示。</span>
+        <span>DESIGNED WITH WARM PAPER &amp; SERIF</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Product Tasting Note Modal -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" data-close-modal="productModal" aria-label="關閉視窗">×</button>
+      <div class="modal-body" id="productModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Journal Essay Reader Modal -->
+  <div class="modal-backdrop" id="essayModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="essayModalTitle">
+    <div class="modal-panel essay-panel">
+      <button type="button" class="modal-close" data-close-modal="essayModal" aria-label="關閉閱讀視窗">×</button>
+      <article class="essay-article" id="essayModalContent"></article>
+    </div>
+  </div>
+
+  <!-- Slide-Over Selection Bag Drawer -->
+  <div class="drawer-backdrop" id="bagBackdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true" aria-label="選物清單">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">YOUR SELECTION</span>
+        <h3>選物清單</h3>
+      </div>
+      <button type="button" class="modal-close" id="closeBagBtn" aria-label="關閉選物清單">×</button>
+    </div>
+
+    <div class="shipping-bar">
+      <p id="shippingText">再消費 <strong>NT$ 1,200</strong> 即可享有免運費</p>
+      <div class="shipping-track"><span id="shippingFill"></span></div>
+    </div>
+
+    <div class="drawer-items" id="bagItems"></div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>小計</span>
+        <strong id="bagSubtotal">NT$ 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary full-width" id="checkoutBtn">模擬送出保留單</button>
+      <p class="drawer-disclaimer">純前端互動展示，不會產生實際扣款。</p>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
